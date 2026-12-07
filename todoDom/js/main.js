@@ -74,4 +74,29 @@ const handleCreateTodo = (todos, text) => {
   todosElement.prepend(todoElement);
 };
 
-formElement.addEventListener("submit", handleCreateTodo);
+formElement.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const text = inputElement.value.trim();
+  if (!text) return;
+
+  handleCreateTodo(todos, text);
+  inputElement.value = "";
+});
+
+todosElement.addEventListener("click", ({ target }) => {
+  const todo = target.closest(".todo");
+  if (!todo) return;
+
+  const todoId = Number(todo.dataset.id);
+
+  if (target.matches(".button-complete")) {
+    completeTodoById(todos, todoId);
+    todo.classList.toggle("completed");
+  }
+
+  if (target.matches(".button-delete")) {
+    deleteTodoById(todos, todoId);
+    todo.remove();
+  }
+});
