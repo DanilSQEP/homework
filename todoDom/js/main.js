@@ -52,9 +52,10 @@ const formElement = document.querySelector(".form");
 const inputElement = document.querySelector(".input");
 const todosElement = document.querySelector(".todos");
 
-const createTodoElement = (text) => {
+const createTodoElement = (todo) => {
   const todoElement = document.createElement("li");
   todoElement.classList.add("todo");
+  todoElement.dataset.id = todo[todoKeys.id];
   todoElement.innerHTML = `
   <div class="todo-text"></div>
   <div class="todo-actions">
@@ -63,14 +64,14 @@ const createTodoElement = (text) => {
   </div>
   `;
   // Вставляем текст БЕЗОПАСНО через textContent
-  todoElement.querySelector(".todo-text").textContent = text;
+  todoElement.querySelector(".todo-text").textContent = todo[todoKeys.text];
 
   return todoElement;
 };
 
 const handleCreateTodo = (todos, text) => {
   const todo = createTodo(todos, text);
-  const todoElement = createTodoElement(todo[todoKeys.text]);
+  const todoElement = createTodoElement(todo);
   todosElement.prepend(todoElement);
 };
 
